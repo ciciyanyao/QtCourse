@@ -1,0 +1,29 @@
+# Qt / qmake 构建产物
+Makefile
+Makefile.Debug
+Makefile.Release
+.qmake.stash
+release/
+debug/
+bin/
+*.o
+*.obj
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+*.pro.user*
+*.user
+
+# 运行时生成的演示数据库
+hospital_demo.db
+hospital_demo.db-journal
+
+# 视频编码的中间帧（在临时目录生成，不入库）
+frames/
+video_frames/
+
+# 编辑器 / 系统杂项
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

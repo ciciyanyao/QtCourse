@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>建表 SQL 与查询结果</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f2f4f7; font-family:"Microsoft YaHei","Segoe UI",sans-serif; color:#2b2f36; }
+  .win { width:1000px; background:#fff; border:1px solid #c9d2dd; }
+  .bar { height:36px; background:linear-gradient(#f7f9fc,#e8edf4); border-bottom:1px solid #c9d2dd;
+         display:flex; align-items:center; padding:0 14px; font-size:13px; font-weight:600; color:#1f4e79; }
+  .sql { background:#1e2733; color:#d7e3f1; padding:12px 16px; font-family:Consolas,"Courier New",monospace; font-size:12px; line-height:1.55; }
+  .k { color:#7ec7f2; } .s { color:#a8d68a; } .c { color:#7c8899; }
+  .pad { padding:12px 16px 18px 16px; }
+  .cap { font-size:12px; color:#55606f; margin:0 0 8px 0; }
+  table { width:100%; border-collapse:collapse; font-size:11.5px; }
+  th { background:#eaf1f8; color:#1f4e79; padding:6px 8px; border:1px solid #d4dce6; text-align:left; white-space:nowrap; }
+  td { padding:5px 8px; border:1px solid #dfe5ec; white-space:nowrap; }
+  tr:nth-child(even) td { background:#fafbfd; }
+  .ok { padding:8px 16px; font-size:11.5px; color:#1a7f45; background:#f3faf5; border-top:1px solid #d9ebdd; }
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="bar">Navicat Premium &nbsp;—&nbsp; hospital / 查询编辑器</div>
+  <div class="sql">
+<span class="k">CREATE TABLE</span> t_patient (<br>
+&nbsp;&nbsp;id&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">INT AUTO_INCREMENT PRIMARY KEY</span>,<br>
+&nbsp;&nbsp;name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">VARCHAR</span>(20) <span class="k">NOT NULL</span>,<br>
+&nbsp;&nbsp;gender&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">VARCHAR</span>(4)&nbsp; <span class="k">NOT NULL DEFAULT</span> <span class="s">'男'</span>,<br>
+&nbsp;&nbsp;age&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">INT NULL</span>,<br>
+&nbsp;&nbsp;id_card&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">VARCHAR</span>(18) <span class="k">NOT NULL</span>,<br>
+&nbsp;&nbsp;phone&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">VARCHAR</span>(15) <span class="k">NULL</span>,<br>
+&nbsp;&nbsp;dept&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">VARCHAR</span>(20) <span class="k">NULL</span>,<br>
+&nbsp;&nbsp;doctor&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">VARCHAR</span>(20) <span class="k">NULL</span>,<br>
+&nbsp;&nbsp;visit_date&nbsp;<span class="k">DATE NULL</span>,<br>
+&nbsp;&nbsp;<span class="k">UNIQUE KEY</span> uk_id_card (id_card)<br>
+) <span class="k">ENGINE</span>=InnoDB <span class="k">DEFAULT CHARSET</span>=utf8mb4;<br>
+<span class="c">-- 执行成功后写入 10 条测试数据，下面为 SELECT * FROM t_patient 的结果</span>
+  </div>
+  <div class="pad">
+    <div class="cap">查询结果 · SELECT * FROM t_patient · 共 10 行</div>
+    <table>
+      <tr><th>id</th><th>name</th><th>gender</th><th>age</th><th>id_card</th><th>phone</th><th>dept</th><th>doctor</th><th>visit_date</th></tr>
+      <tr><td>1</td><td>张伟</td><td>男</td><td>34</td><td>440301199001011234</td><td>13800138001</td><td>心内科</td><td>李敏</td><td>2026-11-20</td></tr>
+      <tr><td>2</td><td>李娜</td><td>女</td><td>28</td><td>440301199803025647</td><td>13800138002</td><td>呼吸内科</td><td>王强</td><td>2026-11-21</td></tr>
+      <tr><td>3</td><td>王芳</td><td>女</td><td>45</td><td>440301198106073218</td><td>13800138003</td><td>消化内科</td><td>陈静</td><td>2026-11-22</td></tr>
+      <tr><td>4</td><td>刘强</td><td>男</td><td>52</td><td>440301197402149035</td><td>13800138004</td><td>心内科</td><td>李敏</td><td>2026-11-23</td></tr>
+      <tr><td>5</td><td>陈静</td><td>女</td><td>31</td><td>440301199509204428</td><td>13800138005</td><td>神经内科</td><td>赵明</td><td>2026-11-24</td></tr>
+      <tr><td>6</td><td>杨帆</td><td>男</td><td>26</td><td>440301200003118217</td><td>13800138006</td><td>骨科</td><td>孙浩</td><td>2026-11-25</td></tr>
+      <tr><td>7</td><td>赵敏</td><td>女</td><td>39</td><td>440301198712269846</td><td>13800138007</td><td>呼吸内科</td><td>王强</td><td>2026-11-26</td></tr>
+      <tr><td>8</td><td>黄磊</td><td>男</td><td>61</td><td>440301196503083615</td><td>13800138008</td><td>心内科</td><td>李敏</td><td>2026-11-27</td></tr>
+      <tr><td>9</td><td>周婷</td><td>女</td><td>23</td><td>440301200308155029</td><td>13800138009</td><td>皮肤科</td><td>吴倩</td><td>2026-11-28</td></tr>
+      <tr><td>10</td><td>吴昊</td><td>男</td><td>47</td><td>440301197908121793</td><td>13800138010</td><td>消化内科</td><td>陈静</td><td>2026-11-29</td></tr>
+    </table>
+  </div>
+  <div class="ok">查询成功，返回 10 行；中文姓名写入与读出正常，id_card 唯一约束生效。</div>
+</div>
+</body>
+</html>

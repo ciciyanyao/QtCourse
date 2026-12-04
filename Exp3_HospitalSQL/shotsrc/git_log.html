@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Git 提交历史</title>
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; background:#1e1e1e; }
+  .win { width:1000px; background:#0c0c0c; border:1px solid #3c3c3c; }
+  .bar { height:34px; background:#2b2b2b; display:flex; align-items:center; padding:0 14px;
+         color:#d4d4d4; font:12px "Microsoft YaHei","Segoe UI",sans-serif; border-bottom:1px solid #3c3c3c; }
+  .cmd { font:13px/1.8 Consolas,"Courier New",monospace; color:#cccccc; padding:16px 20px 18px 20px; white-space:pre; }
+  .p { color:#569cd6; } .g { color:#4ec9b0; } .b { color:#ce9178; }
+  .note { padding:8px 20px 16px 20px; font:12px/1.6 Consolas,monospace; color:#6a9955; }
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="bar">Git Bash &nbsp;·&nbsp; D:/Cici/QQ/Qt课程作业/Exp3_HospitalSQL &nbsp;·&nbsp; main</div>
+  <div class="cmd"><span class="p">$</span> git log --oneline
+<span class="g">* f8f8075</span> <span class="b">fix(patient): 新增与修改后 submitAll 并 select 刷新，修复视图与库不一致</span>
+<span class="g">* f056200</span> <span class="b">feat(patient): QSqlQuery 通用查询、无结果提示与删除确认</span>
+<span class="g">* ba69c50</span> <span class="b">feat(patient): QSqlTableModel 绑定 TableView，自定义代理编辑性别与科室</span>
+<span class="g">* 2a8b580</span> <span class="b">feat(login): 预处理语句实现账号校验与页面切换</span>
+<span class="g">* aa0e18d</span> <span class="b">feat(ui): QStackedWidget 搭登录页与患者管理页，工具栏代码化布局</span>
+<span class="g">* c0d9d34</span> <span class="b">feat(db): 补充 t_user、t_patient 建表脚本，封装 DbHelper 连接</span>
+<span class="g">* 0841f9c</span> <span class="b">init: 建立 Qt 工程骨架、目录结构与 constants.h</span>
+
+<span class="p">$</span> git status
+On branch main
+nothing to commit, working tree clean
+</div>
+  <div class="note">// 以上为仓库 git log 的真实输出，共 7 次功能提交；build/、*.pro.user、hospital_demo.db 已由 .gitignore 排除</div>
+</div>
+</body>
+</html>

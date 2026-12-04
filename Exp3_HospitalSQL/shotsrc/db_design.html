@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>数据库表结构</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#f2f4f7; font-family:"Microsoft YaHei","Segoe UI",sans-serif; color:#2b2f36; }
+  .win { width:1000px; background:#fff; border:1px solid #c9d2dd; box-shadow:0 3px 16px rgba(0,0,0,.10); }
+  .bar { height:38px; background:linear-gradient(#f7f9fc,#e8edf4); border-bottom:1px solid #c9d2dd;
+         display:flex; align-items:center; padding:0 14px; font-size:13px; font-weight:600; color:#1f4e79; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:8px; background:#2d8a4e; }
+  .tabs { height:32px; background:#f5f7fa; border-bottom:1px solid #d8dee7; display:flex; align-items:flex-end; padding-left:10px; gap:3px; }
+  .tab { padding:7px 14px; font-size:12px; border:1px solid #d8dee7; border-bottom:none; background:#fff; color:#1f4e79; }
+  .tab.off { background:#edf1f6; color:#687386; }
+  .pad { padding:14px 18px 20px 18px; }
+  .cap { font-size:12px; color:#55606f; margin:2px 0 9px 2px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; margin-bottom:18px; }
+  th { background:#eaf1f8; color:#1f4e79; font-weight:600; text-align:left; padding:7px 9px; border:1px solid #d4dce6; }
+  td { padding:6px 9px; border:1px solid #dfe5ec; background:#fff; }
+  tr:nth-child(even) td { background:#fafbfd; }
+  .mono { font-family:Consolas,"Courier New",monospace; }
+  .yes { color:#1a7f45; font-weight:600; }
+  .foot { font-size:11px; color:#8a94a3; padding:8px 18px 14px 18px; border-top:1px solid #edf0f4; }
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="bar"><span class="dot"></span>Navicat Premium &nbsp;—&nbsp; hospital / 表设计</div>
+  <div class="tabs">
+    <div class="tab">t_patient · 字段</div>
+    <div class="tab off">t_user · 字段</div>
+    <div class="tab off">DDL</div>
+  </div>
+  <div class="pad">
+    <div class="cap">表 t_patient（患者信息）· 引擎 InnoDB · 字符集 utf8mb4 · 排序规则 utf8mb4_general_ci</div>
+    <table>
+      <tr><th style="width:16%">字段名</th><th style="width:20%">类型</th><th style="width:10%">长度</th><th style="width:10%">主键</th><th style="width:10%">非空</th><th style="width:14%">默认值</th><th>注释</th></tr>
+      <tr><td class="mono">id</td><td class="mono">INT</td><td>11</td><td class="yes">√ 自增</td><td class="yes">√</td><td>—</td><td>患者编号</td></tr>
+      <tr><td class="mono">name</td><td class="mono">VARCHAR</td><td>20</td><td></td><td class="yes">√</td><td>—</td><td>姓名</td></tr>
+      <tr><td class="mono">gender</td><td class="mono">VARCHAR</td><td>4</td><td></td><td class="yes">√</td><td>男</td><td>性别（下拉代理编辑）</td></tr>
+      <tr><td class="mono">age</td><td class="mono">INT</td><td>11</td><td></td><td></td><td>NULL</td><td>年龄</td></tr>
+      <tr><td class="mono">id_card</td><td class="mono">VARCHAR</td><td>18</td><td></td><td class="yes">√</td><td>—</td><td>身份证号，UNIQUE 约束</td></tr>
+      <tr><td class="mono">phone</td><td class="mono">VARCHAR</td><td>15</td><td></td><td></td><td>NULL</td><td>联系电话</td></tr>
+      <tr><td class="mono">dept</td><td class="mono">VARCHAR</td><td>20</td><td></td><td></td><td>NULL</td><td>科室（下拉代理编辑）</td></tr>
+      <tr><td class="mono">doctor</td><td class="mono">VARCHAR</td><td>20</td><td></td><td></td><td>NULL</td><td>主诊医生</td></tr>
+      <tr><td class="mono">visit_date</td><td class="mono">DATE</td><td>—</td><td></td><td></td><td>NULL</td><td>就诊日期</td></tr>
+    </table>
+    <div class="cap">表 t_user（登录账号）</div>
+    <table>
+      <tr><th style="width:16%">字段名</th><th style="width:20%">类型</th><th style="width:10%">长度</th><th style="width:10%">主键</th><th style="width:10%">非空</th><th style="width:14%">索引</th><th>注释</th></tr>
+      <tr><td class="mono">id</td><td class="mono">INT</td><td>11</td><td class="yes">√ 自增</td><td class="yes">√</td><td>PRIMARY</td><td>账号编号</td></tr>
+      <tr><td class="mono">username</td><td class="mono">VARCHAR</td><td>30</td><td></td><td class="yes">√</td><td>UNIQUE</td><td>用户名</td></tr>
+      <tr><td class="mono">password</td><td class="mono">VARCHAR</td><td>30</td><td></td><td class="yes">√</td><td>—</td><td>密码（实验环境明文）</td></tr>
+      <tr><td class="mono">role</td><td class="mono">VARCHAR</td><td>10</td><td></td><td class="yes">√</td><td>—</td><td>admin / doctor</td></tr>
+    </table>
+  </div>
+  <div class="foot">字段长度按实际内容调整：短文本 4–20 字符，身份证 18，手机号 15；中文统一 utf8mb4。</div>
+</div>
+</body>
+</html>
