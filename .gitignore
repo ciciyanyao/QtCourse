@@ -1,0 +1,23 @@
+# 构建产物
+bin/
+build-*/
+*.o
+*.obj
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+Makefile
+Makefile.*
+*.Debug
+*.Release
+debug/
+release/
+
+# 运行时产物
+video/frames/
+
+# 编辑器
+.vscode/
+.vs/
+*.user
