@@ -57,8 +57,14 @@ mingw32-make -j8
 ```powershell
 .\bin\ChatDemo.exe --shots .\screenshots --logdir .\logs      # 跑 13 步剧本并截图
 .\bin\ChatDemo.exe --frames .\video\frames --logdir .\logs     # 顺带按 120ms 出帧
+.\bin\ChatDemo.exe --video .\video\demo.mp4 --fps 25 --logdir .\logs   # 逐帧抓真实窗口，ffmpeg 直接编码
 .\bin\ChatDemo.exe --stress 200 --logdir .\logs                # 3 客户端各发 200 条，核对收帧
 ```
+
+`--video` 不是截图拼接：程序按剧本真实操作的同时，用 `QTimer` 每 40ms 把服务器与四个客户端窗口
+逐个 `grab()`，按真实窗口尺寸合成一帧，经 `QProcess` 管道以 rawvideo(rgb24) 写进 ffmpeg，
+由 libx264 编成 H.264/yuv420p。帧号按真实经过时间推算，抓帧慢一拍就补帧，所以成片时长与真实运行一致。
+ffmpeg 不在 PATH 时用环境变量 `CHAT_FFMPEG` 指定 `ffmpeg.exe` 的绝对路径。
 
 `--stress` 会核对每个客户端收到的条数是否等于 `每客户端条数 × 3`、重复是否为 0，
 结果写进 `screenshots/stress_summary.txt`，退出码 0 通过、1 失败。
