@@ -21,6 +21,7 @@
 #include <QSplitter>
 #include <QStatusBar>
 #include <QTextBrowser>
+#include <QTextCursor>
 #include <QThread>
 #include <QVBoxLayout>
 
@@ -241,6 +242,32 @@ void ChatWindow::disconnectGraceful()
         return;
     emit requestDisconnect();
     appendSystem(QStringLiteral("已请求断开连接"));
+}
+
+void ChatWindow::setDraftText(const QString &text)
+{
+    m_input->setPlainText(text);
+    m_input->moveCursor(QTextCursor::End);   // 光标跟着文字走，录像里像真在打字
+}
+
+void ChatWindow::submitDraft()
+{
+    onSendClicked();                          // 与点「发送」按钮同一条路径
+}
+
+// 录像用：在左侧名单里选中私聊对象并勾上「私聊」，之后发送就走服务器中转
+void ChatWindow::setPrivateMode(bool on, const QString &target)
+{
+    if (!target.isEmpty()) {
+        for (int i = 0; i < m_userList->count(); ++i) {
+            QListWidgetItem *item = m_userList->item(i);
+            if (item->data(Qt::UserRole).toString() == target) {
+                m_userList->setCurrentItem(item);
+                break;
+            }
+        }
+    }
+    m_privateCheck->setChecked(on);
 }
 
 void ChatWindow::abortNow()

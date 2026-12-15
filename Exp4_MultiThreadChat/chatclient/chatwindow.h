@@ -33,6 +33,11 @@ public:
     void disconnectGraceful();
     void abortNow();
 
+    // 录像用：把草稿逐字写进输入框、再像点「发送」一样提交，录像里能看到真实的输入过程
+    void setDraftText(const QString &text);
+    void submitDraft();
+    void setPrivateMode(bool on, const QString &target = QString());
+
     QString nick() const { return m_nick; }
     int receivedChatCount() const { return m_receivedChat; }
     int duplicateCount() const { return m_duplicates; }
