@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>style.qss</file>
+        <file>icons/server.svg</file>
+        <file>icons/chat.svg</file>
+    </qresource>
+</RCC>
